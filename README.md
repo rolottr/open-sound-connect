@@ -1,22 +1,22 @@
 # Open Sound Connect
 
-Get the app at [opensoundconnect.app](https://opensoundconnect.app).
+Get the ready-to-use signed app for **macOS (15 Sequoia+)** and **Windows (10 & 11, x64 / ARM64)** at [opensoundconnect.app](https://opensoundconnect.app) (**$9.99 one-time license covering two computers, Mac or Windows — no subscription**).
 
-![Sound Connect walkthrough showing the interactive headphone model, sound controls, scenes, settings and activity](.github/assets/showcase.webp)
+![Open Sound Connect walkthrough showing the interactive headphone model, sound controls, scenes, settings and activity](.github/assets/showcase.webp)
 
 <p align="center">
-  <img src=".github/assets/menubar.webp" width="640" alt="Animated walkthrough of the Sound Connect menu bar icon and dropdown, with battery, noise control, equalizer, DSEE, Speak-to-Chat and scenes">
+  <img src=".github/assets/menubar.webp" width="640" alt="Animated walkthrough of the Open Sound Connect menu bar icon and dropdown, with battery, noise control, equalizer, DSEE, Speak-to-Chat and scenes">
 </p>
 
-**Your Sony headphones, at home on your Mac.**
+**Control your Sony 1000X headphones from your Mac or Windows PC.**
 
-Open Sound Connect is a native macOS app for controlling Sony headphones over Bluetooth. Tune noise canceling and EQ, save settings for different parts of your day, and reach your everyday controls from the menu bar.
+Open Sound Connect is an independent desktop app by [Clever Mechanisms](https://opensoundconnect.app/about) for controlling Sony 1000X wireless headphones directly over local Bluetooth — no Sony phone app, no Sony account, no cloud, and no analytics. Tune noise canceling, ambient sound, equalizer and Clear Bass, DSEE, Speak-to-Chat, multipoint playback, and automated Scenes from your Mac menu bar or Windows system tray in 18 languages.
 
-Built with Swift and SwiftUI. No account, no cloud service, no analytics.
+> **About this repository:** This is the official open-source repository (MIT License) for **Open Sound Connect for Mac** (Swift & SwiftUI). Anyone can audit the code or build the Mac app from source for free with Xcode / Swift 6. The paid **$9.99 one-time license** on [opensoundconnect.app/download](https://opensoundconnect.app/download) includes the Apple Developer ID signed & notarized Mac app, the native **Windows 10 & 11** app ([opensoundconnect.app/windows](https://opensoundconnect.app/windows)), and automatic in-app updates for up to two computers (Mac, Windows, or one of each).
+>
+> Independent software — not affiliated with or endorsed by Sony. Supports the MDR-1000X, WH-1000XM2–XM6 and WH-1000XX; the controls shown depend on what each model reports.
 
-[Getting started](#getting-started) Â· [Features](#features) Â· [Compatibility](#compatibility) Â· [Building](#building-from-source)
-
-> Independent, community-developed software. Not affiliated with or endorsed by Sony. Supports the MDR-1000X, WH-1000XM2–XM6 and WH-1000XX; the controls shown depend on what each model reports.
+[Getting started](#getting-started) · [Windows](#windows) · [Features](#features) · [Compatibility](#compatibility) · [Building](#building-from-source)
 
 ## Why this app?
 
@@ -31,14 +31,13 @@ The app communicates directly with the headphones using their Bluetooth control 
 | **Interactive device view** | Inspect a locally rendered WH-1000XM4 model. Hold the left mouse button and drag to rotate; use the reset button to return to the original angle. |
 | **Noise control** | Switch between noise canceling, wind reduction, ambient sound and off. Adjust ambient level and Focus on Voice where supported. |
 | **Equalizer** | Choose presets, adjust bands and Clear Bass, view the curve, and save curves locally. WH-1000XM4 exposes five bands plus Clear Bass. |
-| **Sound quality** | Control DSEE, see the active codec, and select sound-quality or connection-stability priority. |
+| **Sound quality** | Control DSEE / DSEE Extreme and select sound-quality or connection-stability priority. |
 | **Speak-to-Chat** | Toggle automatic conversation detection and adjust sensitivity and the end timer. |
-| **Device settings** | Manage wearing detection, automatic power off, touch controls, voice guidance and other settings advertised by the headset. |
-| **Scenes** | Combine supported settings into named presets, then apply them manually or through connection, schedule and app-activation triggers. |
-| **Menu bar** | Check battery and codec, switch noise modes, choose EQ, toggle DSEE and Speak-to-Chat, and apply scenes. |
+| **Device settings** | Manage wearing detection, automatic power off, touch controls, CUSTOM button, multipoint playback device selection (plus Pin to this Mac), voice guidance and other settings advertised by the headset. |
+| **Scenes** | Combine supported settings into named presets, then apply them manually, by shortcut, or through connection, schedule and app-activation triggers (plus call noise-mode switching). |
+| **Menu bar & Windows tray** | Check battery status, switch noise modes, choose EQ, toggle DSEE and Speak-to-Chat, and apply scenes from the Mac menu bar or Windows system tray. |
 | **Activity** | Inspect reported capabilities, setting-change results and protocol traffic; copy or export diagnostics. |
-| **Now Playing** | Show the Mac's current title, artist, album and artwork, with playback controls for that player. Headphone metadata is used when macOS metadata is unavailable. |
-| **Mac integration** | Keyboard shortcuts, automatic reconnection, an optional menu bar item and an Open at Login setting. |
+| **Desktop integration & 18 languages** | Keyboard shortcuts, `opensoundconnect://` URL scheme (Shortcuts, Raycast, Alfred), automatic reconnection, Open at Login, and 18 interface languages. |
 
 Feature availability depends on the headphone model and firmware. Implemented controls and hardware-verified controls are distinguished in [Compatibility](#compatibility).
 
@@ -65,11 +64,14 @@ After your headphones first connect, Sound Connect offers once to open at login;
 
 Sound Connect checks this repository's GitHub Releases once a day. When a newer version is out, **Download** opens that release's page on GitHub; pick the archive for your Mac (`arm64` for Apple Silicon, `x86_64` for Intel) and replace the app in your Applications folder with the new one. You can also choose **Sound Connect â Check for Updatesâ¦**.
 
-### About downloaded builds
+### Windows
 
-Current builds are **ad-hoc signed**, not Developer ID signed or notarized. macOS may block a downloaded copy. Building locally is the supported starting point if you cannot open a downloaded build. The project does not include a signing certificate or require you to disable system security settings.
+Open Sound Connect also runs natively on **Windows 10 and Windows 11 (x64 and ARM64)** with system tray controls, noise canceling, equalizer, DSEE, Speak-to-Chat, multipoint, and automated Scenes. One **$9.99 one-time license** covers two computers — Mac, Windows, or one of each. See [opensoundconnect.app/windows](https://opensoundconnect.app/windows) and [opensoundconnect.app/download](https://opensoundconnect.app/download).
 
-Use `arm64` builds on Apple Silicon and `x86_64` builds on Intel Macs. These are separate builds, not a universal binary.
+### About official vs. self-built copies
+
+- **Official download ([opensoundconnect.app/download](https://opensoundconnect.app/download)):** The official macOS app is **Apple Developer ID signed and notarized** (opens cleanly with no Gatekeeper warnings) and includes automatic in-app updates alongside the native Windows 10/11 installer.
+- **Building from source (this repository):** Self-built copies and GitHub Actions artifacts are **ad-hoc signed**. Use `arm64` builds on Apple Silicon and `x86_64` builds on Intel Macs when building locally.
 
 ## Compatibility
 
@@ -185,7 +187,7 @@ The **Headphones** and **Scenes** menus expose additional actions and their shor
 
 The app communicates directly with the headset over local Bluetooth. It has no account system, analytics or cloud backend. Its only network request is the update check: once a day it reads this repository's latest public release from the GitHub API, sending nothing about you or your headphones. Turn it off under **Settings â Updates â Check Automatically**.
 
-Now Playing reads media metadata and artwork locally from macOS using the bundled [MediaRemote Adapter](Vendor/MediaRemoteAdapter/UPSTREAM.md). It does not fetch cover images from the internet or store listening history. This integration uses a private macOS interface; if unavailable, the app falls back to the metadata supplied by the headphones. Replay mode never starts the macOS media helper.
+*(Note: Now Playing and active codec indicators were retired in v2.0.0 to keep the app focused on headphone controls; the legacy [MediaRemote Adapter](Vendor/MediaRemoteAdapter/UPSTREAM.md) notice remains for historical source builds.)* It does not fetch cover images from the internet or store listening history. This integration uses a private macOS interface; if unavailable, the app falls back to the metadata supplied by the headphones. Replay mode never starts the macOS media helper.
 
 - **Scenes:** `~/Library/Application Support/Sound Connect/scenes.json`.
 - **Preferences and saved EQ curves:** local macOS user defaults.
